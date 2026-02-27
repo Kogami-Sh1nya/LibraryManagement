@@ -1,0 +1,81 @@
+<Window x:Class="LibraryManagement.Views.BookEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding WindowTitle}" Height="450" Width="400"
+        WindowStartupLocation="CenterOwner" WindowStyle="ToolWindow"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Название -->
+        <TextBlock Text="Название:" Grid.Row="0" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="5"/>
+        <TextBox Text="{Binding Title}" Grid.Row="0" Grid.Column="1" 
+                 Margin="5" Padding="5"/>
+
+        <!-- Автор -->
+        <TextBlock Text="Автор:" Grid.Row="1" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="5"/>
+        <ComboBox ItemsSource="{Binding Authors}" 
+                  SelectedItem="{Binding SelectedAuthor}"
+                  DisplayMemberPath="FullName"
+                  Grid.Row="1" Grid.Column="1" Margin="5" Padding="5"/>
+
+        <!-- Жанр -->
+        <TextBlock Text="Жанр:" Grid.Row="2" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="5"/>
+        <ComboBox ItemsSource="{Binding Genres}" 
+                  SelectedItem="{Binding SelectedGenre}"
+                  DisplayMemberPath="Name"
+                  Grid.Row="2" Grid.Column="1" Margin="5" Padding="5"/>
+
+        <!-- ISBN -->
+        <TextBlock Text="ISBN:" Grid.Row="3" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="5"/>
+        <TextBox Text="{Binding ISBN}" Grid.Row="3" Grid.Column="1" 
+                 Margin="5" Padding="5"/>
+
+        <!-- Год публикации -->
+        <TextBlock Text="Год публикации:" Grid.Row="4" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="5"/>
+        <TextBox Text="{Binding PublishYear}" Grid.Row="4" Grid.Column="1" 
+                 Margin="5" Padding="5"/>
+
+        <!-- Количество в наличии -->
+        <TextBlock Text="В наличии:" Grid.Row="5" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="5"/>
+        <TextBox Text="{Binding QuantityInStock}" Grid.Row="5" Grid.Column="1" 
+                 Margin="5" Padding="5"/>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="6" Grid.ColumnSpan="2" 
+                    Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" 
+                    Width="100" Height="30" Margin="5"/>
+            <Button Content="Отмена" Command="{Binding CancelCommand}" 
+                    Width="100" Height="30" Margin="5"/>
+        </StackPanel>
+
+        <!-- Статусная строка -->
+        <StatusBar Grid.Row="7" Grid.ColumnSpan="2" Margin="0,10,0,0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
